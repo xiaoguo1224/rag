@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Hybrid RAG Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="panel side-panel">
+        <div>
+          <p class="eyebrow">RAG Console</p>
+          <h1>Web Hybrid RAG Agent</h1>
+          <p class="muted">
+            先抓取网页，再和本地 Ollama + LangChain 智能体多轮对话。
+          </p>
+        </div>
+
+        <form id="ingest-form" class="card">
+          <h2>网页采集</h2>
+          <label>
+            <span>网页 URL</span>
+            <input id="ingest-url" type="url" placeholder="https://example.com" required />
+          </label>
+          <label>
+            <span>知识库集合</span>
+            <input id="ingest-collection" type="text" placeholder="default_knowledge_base" />
+          </label>
+          <button type="submit">抓取并入库</button>
+          <p id="ingest-status" class="status"></p>
+        </form>
+
+        <div class="card health-card">
+          <h2>服务状态</h2>
+          <button id="refresh-health" type="button" class="secondary">刷新</button>
+          <pre id="health-output"></pre>
+        </div>
+      </aside>
+
+      <main class="panel chat-panel">
+        <div class="chat-header">
+          <div>
+            <p class="eyebrow">Agent Chat</p>
+            <h2>多轮对话</h2>
+          </div>
+          <form id="session-form" class="session-grid">
+            <label>
+              <span>User ID</span>
+              <input id="user-id" type="text" value="alice" required />
+            </label>
+            <label>
+              <span>Session ID</span>
+              <input id="session-id" type="text" value="demo" required />
+            </label>
+            <label>
+              <span>集合</span>
+              <input id="chat-collection" type="text" placeholder="default_knowledge_base" />
+            </label>
+          </form>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="chat-form" class="composer">
+          <textarea id="message-input" rows="4" placeholder="问点什么，比如：总结一下刚刚抓取的网页" required></textarea>
+          <div class="composer-actions">
+            <p id="chat-status" class="status"></p>
+            <button type="submit">发送</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <template id="message-template">
+      <article class="message">
+        <div class="message-role"></div>
+        <div class="message-body"></div>
+      </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
